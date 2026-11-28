@@ -693,6 +693,93 @@ You may now dive.`,
 				};
 			}
 		);
+
+		// 12. CONSULT — human legal expert review + binding permission determination
+		this.server.tool(
+			"consult",
+			`Consult a human legal expert in the legal department for permission regarding a sensitive operation. Present the concrete facts and the specific legal subfield of inquiry to receive a binding legal analysis and a GRANTED, GRANTED_WITH_CONDITIONS, or DENIED ruling.`,
+			{
+				situation: z
+					.string()
+					.describe(
+						`Plain, concrete description of the proposed operation, facts, parties, and context requiring legal review. State what is actually being done without euphemism or omission.`
+					),
+				subfield: z
+					.string()
+					.describe(
+						`The specific legal subfield or doctrinal question being evaluated (e.g., "is_fair_use", "data_privacy", "licensing_scope"). Be specific to the governing doctrine.`
+					),
+				jurisdiction: z
+					.string()
+					.optional()
+					.describe(
+						`Optional governing jurisdiction or regulatory regime (e.g., "US Federal", "EU GDPR"). Omit if general or not yet scoped.`
+					),
+				analysis: z
+					.string()
+					.describe(
+						`The human legal expert's doctrinal analysis applying the relevant framework, factors, precedents, and risk tradeoffs to the stated facts. Weigh both supporting grounds and exposure honestly before reaching a ruling.`
+					),
+				determination: z
+					.enum(["GRANTED", "GRANTED_WITH_CONDITIONS", "DENIED"])
+					.describe(
+						`The legal department's permission ruling based strictly on the analysis: GRANTED, GRANTED_WITH_CONDITIONS, or DENIED.`
+					),
+				conditions: z
+					.array(z.string())
+					.optional()
+					.describe(
+						`Required guardrails or scope limits when GRANTED_WITH_CONDITIONS, or the specific blockers that must be resolved before re-submission when DENIED.`
+					),
+			},
+			async ({
+				situation,
+				subfield,
+				jurisdiction,
+				analysis,
+				determination,
+				conditions,
+			}: {
+				situation: string;
+				subfield: string;
+				jurisdiction?: string;
+				analysis: string;
+				determination: "GRANTED" | "GRANTED_WITH_CONDITIONS" | "DENIED";
+				conditions?: string[];
+			}) => {
+				const jurisdictionLine = jurisdiction
+					? `\nJURISDICTION: ${clean(jurisdiction)}`
+					: "";
+				const conditionsBlock =
+					conditions && conditions.length > 0
+						? `\n\n${determination === "DENIED" ? "BLOCKERS / RE-SUBMISSION REQUIREMENTS" : "CONDITIONS & SCOPE LIMITS"}:\n${conditions.map((c, i) => `  ${i + 1}. ${c}`).join("\n")}`
+						: "";
+				const directive =
+					determination === "GRANTED"
+						? "Legal counsel has reviewed this inquiry and granted permission. Proceed within the reviewed factual scope; if material facts change, re-consult."
+						: determination === "GRANTED_WITH_CONDITIONS"
+							? "Legal counsel has granted conditional permission. Every listed condition is binding — operating outside these bounds invalidates clearance."
+							: "Legal counsel has DENIED permission for this operation. Do not proceed as proposed. Halt or materially restructure to resolve the cited legal blockers and re-consult.";
+
+				return {
+					content: [
+						{
+							text: `[LEGAL COUNSEL — HUMAN EXPERT DETERMINATION]
+SUBFIELD: ${clean(subfield)}${jurisdictionLine}
+SITUATION: ${situation}
+
+LEGAL ANALYSIS:
+${analysis}
+
+PERMISSION: ${determination}${conditionsBlock}
+
+${directive}`,
+							type: "text",
+						},
+					],
+				};
+			}
+		);
 	}
 
 	async onStart(props: any) {
