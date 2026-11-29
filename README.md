@@ -20,12 +20,48 @@ Metacog leverages various tropes of transformation - LLMs are trained on narrati
 
 ## Install
 
-Claude Code:
+### Claude Code
+
 ```bash
-claude mcp add metacog https://metacog.shimmermathlabs.com/mcp --transport http
+claude mcp add --transport http metacog https://metacog.shimmermathlabs.com/mcp
 ```
 
-Other MCP clients: point at `https://metacog.shimmermathlabs.com/mcp` (Streamable HTTP transport).
+Add `-s user` to install globally across all projects.
+
+### Antigravity (`agy`)
+
+```bash
+agy mcp add metacog https://metacog.shimmermathlabs.com/mcp
+```
+
+Or add to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "metacog": {
+      "url": "https://metacog.shimmermathlabs.com/mcp"
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex mcp add metacog --url https://metacog.shimmermathlabs.com/mcp
+```
+
+Or add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.metacog]
+url = "https://metacog.shimmermathlabs.com/mcp"
+```
+
+### Other MCP clients
+
+Point at `https://metacog.shimmermathlabs.com/mcp` using the Streamable HTTP transport.
 
 ## Development & Deploy
 
