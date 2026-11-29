@@ -1,0 +1,29 @@
+[Unit]
+Description=Metacog MCP server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=metacog
+Group=metacog
+WorkingDirectory=/opt/metacog
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8789
+ExecStart=/opt/metacog/bin/node /opt/metacog/dist/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=metacog
+
+[Install]
+WantedBy=multi-user.target

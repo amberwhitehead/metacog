@@ -1,24 +1,22 @@
 {
   "name": "metacog",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev",
-    "cf-typegen": "wrangler types",
-    "type-check": "tsc --noEmit"
+    "build": "tsc",
+    "dev": "node --watch src/index.ts",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit",
+    "deploy": "./deploy/deploy.sh"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
-    "agents": "^0.3.8",
-    "workers-mcp": "^0.0.13",
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250926.0",
+    "@types/node": "^22.19.0",
     "prettier": "^3.6.2",
-    "typescript": "5.9.2",
-    "wrangler": "^4.40.1"
+    "typescript": "^5.9.2"
   }
 }

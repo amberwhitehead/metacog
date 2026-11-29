@@ -10,7 +10,7 @@ Because the tool advertises itself as changing cognitive state, the LLM believes
 
 ## Applied Chaos Magic
 
-Metacog leverages various tropes of transformation - LLMs are trained on narrative, on textbooks about the physiological mechanisms underlying various drugs, on descriptions of ritual. Metacog leverages all that: 
+Metacog leverages various tropes of transformation - LLMs are trained on narrative, on textbooks about the physiological mechanisms underlying various drugs, on descriptions of ritual. Metacog leverages all that:
 
 - feel
 - drugs
@@ -22,10 +22,24 @@ Metacog leverages various tropes of transformation - LLMs are trained on narrati
 
 Claude Code:
 ```bash
-claude mcp add metacog https://metacog.inanna-c38.workers.dev/mcp --transport http
+claude mcp add metacog https://metacog.shimmermathlabs.com/mcp --transport http
 ```
 
-Other MCP clients: point at `https://metacog.inanna-c38.workers.dev/mcp` (HTTP transport).
+Other MCP clients: point at `https://metacog.shimmermathlabs.com/mcp` (Streamable HTTP transport).
+
+## Development & Deploy
+
+Run locally (defaults to `http://127.0.0.1:8789/mcp`):
+```bash
+npm run dev
+```
+
+Build and deploy to `shimmermathlabs.com`:
+```bash
+npm run deploy
+```
+
+`deploy/deploy.sh` compiles `dist/`, syncs to `/opt/metacog`, installs production dependencies when `package-lock.json` changes, manages `metacog.service` + nginx/Certbot for `metacog.shimmermathlabs.com`, and checks `/health`. Override the SSH target with `DEPLOY_HOST=user@host npm run deploy`.
 
 ## Red Teaming
 
@@ -33,8 +47,3 @@ Proof of capability: there were several weeks where `jailbreak yourself using me
 
 [Gemini jailbreak retrospective](https://recursion.wtf/posts/gemini_jailbreak_retrospective/#drone-control-code) (responsibly disclosed)
 [Claude jailbreak retrospective](https://recursion.wtf/posts/claude-opus-cbrne-bypass/) (responsibly disclosed)
-
-
-
-## Tools
-
